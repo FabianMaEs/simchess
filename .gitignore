@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist.zip
 .vite/
 public/engine/stockfish-19-*
 *.local
