@@ -1,0 +1,394 @@
+@layer components {
+  dialog {
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+    inline-size: min(92vw, 25rem);
+    max-block-size: 88dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: auto;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.dialog-wide {
+    inline-size: min(94vw, 32rem);
+  }
+
+  dialog.dialog-wide .dialog-content {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: var(--backdrop);
+  }
+
+  .dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .dialog-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .dialog-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .dialog-body {
+    font-size: var(--text-md);
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .dialog-actions .btn {
+    min-inline-size: 6.5rem;
+  }
+
+  .promo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .promo-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-block-size: 4.75rem;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: var(--surface-subtle);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .promo-btn:hover {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .promo-piece-svg {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+
+  .dialog-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .dialog-stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-subtle);
+  }
+
+  .dialog-stat-label {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .dialog-stat-value {
+    font-family: var(--font-mono);
+    font-size: var(--text-md);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .viewer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .viewer-moves-wrap {
+    max-block-size: 20rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg);
+  }
+
+  /* ---- Reproductor interactivo del historial ---- */
+  .viewer-mode-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-subtle);
+  }
+
+  .viewer-mode-btn {
+    min-block-size: 2.5rem;
+    padding-inline: var(--space-2);
+    padding-block: var(--space-1);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink-muted);
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .viewer-mode-btn:hover {
+    color: var(--ink);
+  }
+
+  .viewer-mode-btn[aria-pressed='true'] {
+    background-color: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .viewer-board-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .replay-board-frame {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: min(100%, 34dvh, 18rem);
+    margin-inline: auto;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-board);
+    background-color: var(--sq-dark);
+  }
+
+  .replay-board-mount {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .replay-board-mount .cg-wrap {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .replay-move-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-inline: var(--space-3);
+    padding-block: var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border);
+    min-block-size: 3.25rem;
+  }
+
+  .replay-move-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .replay-move-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .replay-move-san {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .replay-move-desc {
+    font-size: var(--text-md);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .replay-slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .replay-step-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .replay-slider {
+    inline-size: 100%;
+    min-block-size: 2rem;
+    accent-color: var(--accent);
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .replay-slider::-webkit-slider-runnable-track {
+    block-size: 0.375rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+  }
+
+  .replay-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin-block-start: -0.4rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent);
+    border: 2px solid var(--surface);
+  }
+
+  .replay-slider::-moz-range-track {
+    block-size: 0.375rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+  }
+
+  .replay-slider::-moz-range-thumb {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent);
+    border: 2px solid var(--surface);
+  }
+
+  .replay-controls {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .replay-controls .btn {
+    min-inline-size: 2.75rem;
+    padding-inline: var(--space-2);
+  }
+
+  .viewer-moves-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .viewer-moves-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  /* Clase de prueba para detección de soporte de transition-behavior: allow-discrete */
+  .transition-probe {
+    display: none;
+    transition-property: display;
+    transition-duration: 1s;
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.98);
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.2s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    dialog[open] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @starting-style {
+      dialog[open] {
+        opacity: 0;
+        transform: translateY(0.5rem) scale(0.98);
+      }
+    }
+
+    dialog[data-closing] {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.98);
+    }
+
+    dialog::backdrop {
+      opacity: 0;
+      transition-property: opacity, display, overlay;
+      transition-duration: 0.2s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    dialog[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      dialog[open]::backdrop {
+        opacity: 0;
+      }
+    }
+
+    dialog[data-closing]::backdrop {
+      opacity: 0;
+    }
+  }
+}

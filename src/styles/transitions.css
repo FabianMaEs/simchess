@@ -1,0 +1,79 @@
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.18s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      animation-fill-mode: both;
+    }
+
+    :root[data-nav-dir='forward']::view-transition-old(root) {
+      animation-name: vt-out-forward;
+    }
+
+    :root[data-nav-dir='forward']::view-transition-new(root) {
+      animation-name: vt-in-forward;
+    }
+
+    :root[data-nav-dir='back']::view-transition-old(root) {
+      animation-name: vt-out-back;
+    }
+
+    :root[data-nav-dir='back']::view-transition-new(root) {
+      animation-name: vt-in-back;
+    }
+
+    @keyframes vt-out-forward {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(-0.75rem);
+      }
+    }
+
+    @keyframes vt-in-forward {
+      from {
+        opacity: 0;
+        transform: translateX(0.75rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes vt-out-back {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(0.75rem);
+      }
+    }
+
+    @keyframes vt-in-back {
+      from {
+        opacity: 0;
+        transform: translateX(-0.75rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ajedrez-pwa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node scripts/copy-engine.mjs",
+    "deploy": "npm run build && node scripts/deploy-gh-pages.mjs"
+  },
+  "dependencies": {
+    "@oddbird/popover-polyfill": "^0.7.3",
+    "chess.js": "^1.0.0",
+    "chessground": "^9.0.0",
+    "interestfor": "^1.0.14",
+    "stockfish": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "jsdom": "^25.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vite-plugin-pwa": "^0.21.0",
+    "vitest": "^2.1.0"
+  }
+}

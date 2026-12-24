@@ -1,0 +1,101 @@
+@layer components {
+  .info-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface-subtle);
+    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+
+  /* Área táctil ampliada sin recargar el diseño visual */
+  .info-btn::after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+  }
+
+  .info-btn:hover,
+  .info-btn:is(:interest-source, .interest-source),
+  .info-btn[aria-expanded='true'] {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .info-popover {
+    max-inline-size: min(20rem, calc(100vw - 2 * var(--space-3)));
+    padding: var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: start;
+    white-space: normal;
+  }
+
+  @supports (position-area: block-start) {
+    .info-popover {
+      inset: auto;
+      margin: 0;
+      margin-block-end: var(--space-2);
+      position-area: block-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  @supports not (position-area: block-start) {
+    .info-popover {
+      position: fixed;
+      inset: auto var(--space-3) var(--space-3) var(--space-3);
+      margin-inline: auto;
+      margin-block: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .info-popover {
+      opacity: 0;
+      transform: translateY(0.25rem);
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.16s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    .info-popover:is(:popover-open, .\:popover-open) {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      .info-popover:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        transform: translateY(0.25rem);
+      }
+    }
+  }
+
+  .inline-info-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+}
